@@ -9,6 +9,7 @@ This project uses a **single source of truth** approach for the dashboard HTML. 
    - [`views/dashboard_geocities.erb`](views/dashboard_geocities.erb) - Geocities retro template
    - [`views/dashboard_christmas.erb`](views/dashboard_christmas.erb) - Christmas themed template
    - [`views/dashboard_worldcup.erb`](views/dashboard_worldcup.erb) - World Cup 2026 Uruguay celestial template
+   - [`views/dashboard_arbolito.erb`](views/dashboard_arbolito.erb) - "Bajo el arbolito", Uruguayan Christmas template (Dec 1 to Jan 6)
 2. **Generation Script**: [`bin/generate_firebase_html.rb`](bin/generate_firebase_html.rb) renders any ERB template to static HTML
 3. **Firebase HTML**: Generated file at `firebase_public/index.html` (git-ignored, generated on-demand)
 4. **Deploy Script**: [`bin/firebase_deploy.sh`](bin/firebase_deploy.sh) handles the full deployment workflow

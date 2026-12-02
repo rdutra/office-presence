@@ -16,7 +16,7 @@ while [[ $# -gt 0 ]]; do
             TEMPLATE="$2"
             shift 2
             ;;
-            modern|geocities|christmas|summer|easter|autumn|spring|worldcup|stickers|nostalgia|enterprise|halloween)
+            modern|geocities|christmas|summer|easter|autumn|spring|worldcup|stickers|nostalgia|enterprise|halloween|arbolito)
             TEMPLATE="$1"
             shift
             ;;
@@ -28,7 +28,7 @@ while [[ $# -gt 0 ]]; do
             echo ""
             echo "Options:"
             echo "  TEMPLATE               Template to deploy (shorthand)"
-            echo "  --template TEMPLATE    Template to deploy (modern, geocities, christmas, summer, easter, autumn, spring, worldcup, stickers, nostalgia, enterprise, halloween)"
+            echo "  --template TEMPLATE    Template to deploy (modern, geocities, christmas, summer, easter, autumn, spring, worldcup, stickers, nostalgia, enterprise, halloween, arbolito)"
             echo "                         Default: modern"
             echo ""
             echo "Examples:"
@@ -55,11 +55,11 @@ done
 
 # Validate template
 case $TEMPLATE in
-    modern|geocities|christmas|summer|easter|autumn|spring|worldcup|stickers|nostalgia|enterprise|halloween)
+    modern|geocities|christmas|summer|easter|autumn|spring|worldcup|stickers|nostalgia|enterprise|halloween|arbolito)
         ;;
     *)
         echo "❌ Error: Invalid template '$TEMPLATE'"
-        echo "Valid templates: modern, geocities, christmas, summer, easter, autumn, spring, worldcup, stickers, nostalgia, enterprise, halloween"
+        echo "Valid templates: modern, geocities, christmas, summer, easter, autumn, spring, worldcup, stickers, nostalgia, enterprise, halloween, arbolito"
         exit 1
         ;;
 esac
