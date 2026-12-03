@@ -1,142 +1,119 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <title>Christmas Dashboard</title>
-    <link rel="stylesheet" href="/css/dashboard.css">
+    <meta name="theme-color" content="#121c16"/>
+    <title>Christmas by the Hearth — Office Presence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/christmas.css">
+    <link rel="stylesheet" href="/css/registration_modal.css">
   </head>
-  <body>
-    <div class="snowflakes" aria-hidden="true">
-      <div class="snowflake">❅</div>
-      <div class="snowflake">❆</div>
-      <div class="snowflake">❅</div>
-      <div class="snowflake">❆</div>
-      <div class="snowflake">❅</div>
-      <div class="snowflake">❆</div>
-      <div class="snowflake">❅</div>
-      <div class="snowflake">❆</div>
-      <div class="snowflake">❅</div>
-      <div class="snowflake">❆</div>
-    </div>
-
-    <div class="container active"> <!-- Added active class just in case transitions are needed, but sticking to standard structure -->
-      <header>
-        <span class="current-time" data-utc="<%= now.utc.strftime("%Y-%m-%d %H:%M:%S") %>"><%= now.strftime("%H:%M") %></span>
-        <div class="header-title">
-          <h1>🎄 Christmas Office 🎄</h1>
+  <body class="christmas-theme">
+    <header class="hearth-header">
+      <div class="hearth-brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <div>
+          <p class="eyebrow">Winter Hearth · Montevideo</p>
+          <h1>Christmas by the Hearth</h1>
         </div>
-        <div class="header-actions">
-          <div class="date"><%= now.strftime("%A, %B %d") %></div>
-          <button class="register-button" id="openRegistrationBtn" type="button">Register Your Device</button>
-        </div>
-      </header>
-
-      <div class="stats">
-        <% if show_in_office_tile %>
-          <div class="stat-card" data-stat="present">
-            <div class="stat-number"><%= present_count %></div>
-            <div class="stat-label">Elves Present 🎅</div>
-          </div>
-        <% end %>
-        <% if show_registered_users_tile %>
-          <div class="stat-card" data-stat="total">
-            <div class="stat-number"><%= total_people %></div>
-            <div class="stat-label">Total List 📜</div>
-          </div>
-        <% end %>
-        <% if show_today_record_tile %>
-          <div class="stat-card" data-stat="daily-record">
-            <div class="stat-number"><%= daily_record %></div>
-            <div class="stat-label">Today's Record 🌟</div>
-          </div>
-        <% end %>
-        <% if show_all_time_record_tile %>
-          <div class="stat-card" data-stat="all-time-record">
-            <div class="stat-number"><%= all_time_record %></div>
-            <div class="stat-label">All-Time Record 🏆</div>
-          </div>
-        <% end %>
-        <% if last_week_winner %>
-          <div class="stat-card last-week-winner" data-last-week-winner>
-            <div class="badge-label">🏆 Last Week Winner 🏆</div>
-            <div class="badge-name"><%= last_week_winner[:person] %></div>
-            <div class="badge-meta"><%= last_week_winner[:days] %> days (<%= last_week_winner[:week_start] %> to <%= last_week_winner[:week_end] %>)</div>
-          </div>
-        <% end %>
       </div>
+      <div class="hearth-meta">
+        <div class="live-count"><span class="live-lamp"></span><strong id="presentCount"><%= present_count %></strong><span>by the fire</span></div>
+        <div class="hearth-clock"><span id="currentTime" data-utc="<%= now.utc.strftime("%Y-%m-%d %H:%M:%S") %>"><%= now.strftime("%H:%M") %></span><span class="clock-divider">·</span><span id="currentDate"><%= now.strftime("%A, %B %d") %></span></div>
+        <button class="hearth-audio-btn" id="toggleAudioBtn" type="button" aria-pressed="false" title="Toggle cozy fireplace crackle & chimes (M)">
+          <span class="audio-icon" aria-hidden="true">🔇</span>
+          <span class="audio-label">Hearth Sound</span>
+        </button>
+        <button class="summon-button" id="openRegistrationBtn" type="button"><span aria-hidden="true">✦</span> Hang your stocking</button>
+      </div>
+    </header>
 
-      <div class="columns">
-        <div class="column" data-section="present">
-          <div class="section-header">
-            <span class="icon">🎅</span> In the Workshop
+    <main class="hearth-experience" aria-label="Christmas fireplace office presence">
+      <div class="hearth-room">
+        <div class="room-ceiling-glow" aria-hidden="true"></div>
+        <div class="room-wainscoting" aria-hidden="true"></div>
+        <div class="room-floor" aria-hidden="true">
+          <div class="hearth-rug"></div>
+          <div class="floor-firelight"></div>
+        </div>
+
+        <aside class="weekly-ranking" id="weeklyRanking" aria-label="This week's attendance ranking">
+          <div class="weekly-ranking-heading"><span aria-hidden="true">★</span> This Week <span aria-hidden="true">★</span></div>
+          <ol><li class="weekly-ranking-empty">Warming up the standings…</li></ol>
+        </aside>
+
+        <div class="tree-prop" aria-hidden="true">
+          <div class="tree-ambient-glow"></div>
+          <img src="/img/christmas/christmas-tree.svg" alt="">
+          <div class="tree-lights" id="treeLights"></div>
+        </div>
+
+        <div class="window-prop" aria-hidden="true">
+          <div class="window-snow" id="windowSnow"></div>
+          <img src="/img/christmas/festive-window.svg" alt="">
+        </div>
+
+        <div class="hearth-lantern" aria-hidden="true">
+          <div class="lantern-glow"></div>
+          <div class="lantern-body">
+            <span class="lantern-ring"></span>
+            <span class="lantern-cap"></span>
+            <span class="lantern-glass"><span class="lantern-flame"></span></span>
+            <span class="lantern-base"></span>
           </div>
-          <% if mapped_present.empty? %>
-            <div class="empty-state">No elves here yet — be the first! ☕</div>
-          <% else %>
-            <div class="people-list">
-              <% mapped_present.each do |person| %>
-                <div class="person-card status-<%= person[:status] %>">
-                  <div class="person-avatar">
-                    <%= person[:person][0].upcase %>
-                  </div>
-                  <div class="person-info">
-                    <div class="person-name"><%= person[:person] %> <%= person[:medal] %></div>
-                    <div class="person-device"><%= person[:device] || 'Device' %></div>
+          <div class="firewood-bundle">
+            <span class="log log-1"></span>
+            <span class="log log-2"></span>
+            <span class="log log-3"></span>
+          </div>
+        </div>
+
+        <section class="fireplace-stage" aria-label="Main fireplace and hanging stockings">
+          <div class="fireplace-wrapper">
+            <img class="fireplace-art" src="/img/christmas/fireplace.svg" alt="Cozy stone fireplace with pine garland">
+            <div class="mantel-lights" id="mantelLights" aria-hidden="true"></div>
+
+            <div class="firebox-live" aria-hidden="true">
+              <div class="fire-ambient-glow"></div>
+              <div class="flame-cluster">
+                <span class="flame flame-back"></span>
+                <span class="flame flame-left"></span>
+                <span class="flame flame-right"></span>
+                <span class="flame flame-center"></span>
+                <span class="flame flame-core"></span>
+              </div>
+              <div class="ember-sparks" id="emberSparks"></div>
+            </div>
+
+            <div class="mantel-window" id="mantelWindow" tabindex="0" aria-label="Hanging stockings on the mantelpiece. Use left and right arrow keys to view more stockings.">
+              <div class="mantel-track" id="mantelTrack">
+                <div class="mantel-page" data-mantel-index="0">
+                  <div class="empty-hearth" id="emptyHearth">
+                    <span aria-hidden="true">🧦</span>
+                    <h3>The hearth is warm &amp; waiting</h3>
+                    <p>When someone arrives at the office, their stocking and photo pin will hang here.</p>
                   </div>
                 </div>
-              <% end %>
-            </div>
-          <% end %>
-        </div>
-
-        <div class="right-column-sections">
-          <div class="right-section" data-section="top-attendees">
-            <div class="section-header">
-              <div class="section-title">
-                <span class="icon">⭐</span> Top Reindeer
-              </div>
-              <div class="section-meta">
-                <span class="week-range" data-week-range><%= "#{current_week_start} to #{current_week_end}" %></span>
               </div>
             </div>
-            <% if top_attendees.empty? %>
-              <div class="empty-state">No data yet</div>
-            <% else %>
-              <div class="podium-container">
-                <% top_attendees.take(3).each_with_index do |attendee, index| %>
-                  <div class="podium-item rank-<%= index + 1 %>">
-                    <div class="podium-rank"><%= ['🥇', '🥈', '🥉'][index] %></div>
-                    <div class="podium-info">
-                      <div class="podium-name"><%= [attendee[:person], attendee[:medal]].compact.join(" ") %></div>
-                      <div class="podium-days"><%= attendee[:days] %> days</div>
-                    </div>
-                  </div>
-                <% end %>
-              </div>
-            <% end %>
           </div>
+        </section>
 
-          <div class="right-section" data-section="recent">
-            <div class="section-header">
-              <span class="icon">🍪</span> Left for Milk & Cookies
-            </div>
-            <% if mapped_absent.empty? %>
-              <div class="empty-state">No one has left yet</div>
-            <% else %>
-              <div class="recent-list">
-                <% mapped_absent.take(8).each do |person| %>
-                  <div class="recent-item">
-                    <div class="recent-name"><%= [person[:person], person[:medal]].compact.join(" ") %></div>
-                  </div>
-                <% end %>
-              </div>
-            <% end %>
+        <nav class="mantel-navigation" id="mantelNavigation" aria-label="Mantel stocking pages">
+          <button class="mantel-arrow" id="previousMantel" type="button" aria-label="Previous stockings" disabled><span aria-hidden="true">←</span></button>
+          <div class="mantel-indicator" aria-live="polite">
+            <span id="mantelIndicator">Main Mantel</span>
+            <span class="shortcut-hint" id="shortcutHint">C: chime · M: hearth sound</span>
           </div>
-        </div>
+          <button class="mantel-arrow" id="nextMantel" type="button" aria-label="Next stockings" disabled><span aria-hidden="true">→</span></button>
+        </nav>
       </div>
-    </div>
+    </main>
+
+    <div class="hearth-toast-container" id="hearthToastContainer" aria-live="polite"></div>
 
     <div id="registrationModal" class="registration-modal" aria-hidden="true">
       <div class="modal-overlay" data-close-modal></div>

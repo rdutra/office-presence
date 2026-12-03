@@ -1,187 +1,1100 @@
-/* 
-  Christmas Theme Overrides 
-  Loads AFTER dashboard.css
-  Contains NO layout structural definitions
-*/
-
 :root {
-  --xmas-red: #c41e3a;
-  --xmas-green: #165b33;
-  --xmas-gold: #ffd700;
-  --xmas-white: #ffffff;
-  --xmas-dark: #0f2d1b;
+  --hearth-ink: #0f1612;
+  --hearth-wood: #2a180d;
+  --hearth-gold: #dfaf53;
+  --hearth-gold-light: #f7dc94;
+  --hearth-crimson: #9e1b29;
+  --hearth-copy: #f5ebd9;
+  --hearth-muted: #c2b59d;
+  --wallpaper: url('/img/christmas/wallpaper.svg');
 }
 
-body {
-  background: linear-gradient(135deg, #1a472a 0%, #0d1f15 100%);
-  font-family: 'Georgia', 'Times New Roman', serif;
-  /* More classic/festive font */
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; max-width: 100vw; min-height: 100%; overflow-x: hidden; }
+
+body.christmas-theme {
+  min-height: 100vh;
+  overflow: hidden;
+  color: var(--hearth-copy);
+  background: radial-gradient(ellipse at 50% 45%, #223328 0%, #121c16 55%, #080d0a 100%);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Snowflake Animation container (fixed relative to viewport) */
-.snowflakes {
-  position: fixed;
-  top: 0;
-  left: 0;
+/* Header */
+.hearth-header {
+  position: relative;
+  z-index: 10;
+  min-height: 76px;
+  padding: 10px clamp(16px, 3.6vw, 54px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid rgba(223, 175, 83, 0.25);
+  background: linear-gradient(180deg, rgba(11, 17, 13, 0.97), rgba(18, 28, 21, 0.92));
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.hearth-brand, .hearth-meta, .hearth-clock, .live-count {
+  display: flex;
+  align-items: center;
+}
+
+.hearth-brand { gap: 12px; }
+.brand-mark {
+  color: var(--hearth-gold-light);
+  font: 30px/1 Georgia, serif;
+  text-shadow: 0 0 16px rgba(242, 187, 79, 0.55);
+}
+.eyebrow {
+  margin: 0;
+  color: var(--hearth-gold-light);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.hearth-brand h1 {
+  margin: 2px 0 0;
+  font: 700 clamp(17px, 2vw, 23px)/1.12 'Playfair Display', Georgia, serif;
+  letter-spacing: 0.02em;
+  color: #fbf3e4;
+}
+
+.hearth-meta {
+  justify-content: flex-end;
+  gap: clamp(12px, 2.2vw, 30px);
+}
+
+.live-count {
+  gap: 8px;
+  padding: 5px 12px;
+  border: 1px solid rgba(223, 175, 83, 0.22);
+  border-radius: 999px;
+  background: rgba(15, 24, 18, 0.7);
+  color: var(--hearth-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.live-count strong {
+  color: #fff2d1;
+  font: 700 18px 'Playfair Display', Georgia, serif;
+}
+.live-lamp {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff9c38;
+  box-shadow: 0 0 10px #ff8c24, 0 0 18px rgba(255, 115, 24, 0.7);
+  animation: ember-pulse 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes ember-pulse {
+  from { opacity: 0.75; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1.15); }
+}
+
+.hearth-clock {
+  gap: 8px;
+  color: var(--hearth-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.hearth-clock #currentTime {
+  color: var(--hearth-copy);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.clock-divider { color: var(--hearth-gold); }
+
+.hearth-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid rgba(223, 175, 83, 0.34);
+  border-radius: 4px;
+  background: rgba(25, 38, 29, 0.85);
+  color: var(--hearth-copy);
+  font: 600 11px 'Inter', sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.hearth-audio-btn:hover {
+  background: rgba(39, 60, 45, 0.95);
+  border-color: rgba(247, 220, 148, 0.6);
+}
+.hearth-audio-btn[aria-pressed="true"] {
+  background: rgba(158, 27, 41, 0.78);
+  border-color: rgba(247, 220, 148, 0.75);
+  color: #fff8ea;
+}
+
+.summon-button {
+  border: 1px solid rgba(247, 220, 148, 0.58);
+  border-radius: 4px;
+  padding: 10px 15px;
+  color: #fff8eb;
+  background: linear-gradient(135deg, #b82332, #7a111c);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.28), 0 5px 16px rgba(0, 0, 0, 0.38);
+  font: 700 11px 'Inter', sans-serif;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 0.2s ease, transform 0.15s ease;
+}
+.summon-button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+.summon-button span { margin-right: 5px; color: var(--hearth-gold-light); }
+
+/* Main Cozy Living Room Stage */
+.hearth-experience {
+  position: relative;
+  height: calc(100vh - 76px);
+  min-height: 480px;
+  overflow: hidden;
+}
+
+.hearth-room {
+  position: relative;
   width: 100%;
   height: 100%;
-  pointer-events: none;
-  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  isolation: isolate;
+  background-color: #131f18;
+  background-image:
+    radial-gradient(ellipse at 50% 65%, rgba(255, 134, 42, 0.16) 0%, rgba(18, 26, 20, 0.28) 55%, rgba(6, 10, 8, 0.78) 100%),
+    var(--wallpaper);
+  background-size: 100% 100%, 340px 340px;
+  background-repeat: no-repeat, repeat;
 }
 
-.snowflake {
+.room-ceiling-glow {
   position: absolute;
-  top: -10%;
-  color: #fff;
-  font-size: 1.5em;
-  opacity: 0.8;
-  animation: fall linear infinite;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+  z-index: 0;
+  inset: 0 0 auto;
+  height: 18%;
+  background: linear-gradient(180deg, rgba(6, 10, 7, 0.88) 0%, rgba(6, 10, 7, 0.4) 45%, transparent 100%);
+  pointer-events: none;
 }
 
-.snowflake:nth-child(1) {
-  left: 10%;
-  animation-duration: 10s;
-  animation-delay: 0s;
+/* Oak Wainscoting along the lower room wall */
+.room-wainscoting {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  bottom: 58px;
+  height: clamp(110px, 20vh, 195px);
+  border-top: 5px solid #4d2f1a;
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.55), 0 -4px 14px rgba(0, 0, 0, 0.42);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(26, 14, 7, 0.45) 0 3px,
+      transparent 3px 68px,
+      rgba(96, 61, 35, 0.25) 68px 72px,
+      transparent 72px 136px
+    ),
+    linear-gradient(180deg, #3b2313 0%, #2b190d 55%, #1d1007 100%);
+  pointer-events: none;
 }
 
-.snowflake:nth-child(2) {
-  left: 20%;
-  animation-duration: 12s;
-  animation-delay: 2s;
+/* Hardwood Floor + Plush Hearth Rug */
+.room-floor {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 62px;
+  border-top: 2px solid #4a2d19;
+  background:
+    repeating-linear-gradient(90deg, rgba(15, 8, 4, 0.42) 0 2px, transparent 2px 110px),
+    linear-gradient(180deg, #331e10 0%, #211309 55%, #140b05 100%);
+  pointer-events: none;
 }
 
-.snowflake:nth-child(3) {
-  left: 30%;
-  animation-duration: 8s;
-  animation-delay: 4s;
+.hearth-rug {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: min(74vw, 900px);
+  height: 36px;
+  transform: translateX(-50%);
+  border-top: 2.5px solid #cfa046;
+  border-radius: 50% 50% 0 0 / 16px 16px 0 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(223, 175, 83, 0.1) 0 14px, transparent 14px 28px),
+    radial-gradient(ellipse at 50% 10%, #7d1521 0%, #4d0a12 60%, #2b0509 100%);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.55);
 }
 
-.snowflake:nth-child(4) {
-  left: 40%;
-  animation-duration: 14s;
-  animation-delay: 1s;
+.floor-firelight {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(65vw, 760px);
+  height: 58px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 25%, rgba(255, 138, 43, 0.36) 0%, rgba(219, 77, 15, 0.14) 48%, transparent 76%);
+  animation: hearth-floor-flicker 2.6s ease-in-out infinite alternate;
 }
 
-.snowflake:nth-child(5) {
-  left: 60%;
-  animation-duration: 11s;
-  animation-delay: 3s;
+@keyframes hearth-floor-flicker {
+  0% { opacity: 0.72; transform: translateX(-50%) scaleX(0.96); }
+  50% { opacity: 0.96; transform: translateX(-50%) scaleX(1.03); }
+  100% { opacity: 0.8; transform: translateX(-50%) scaleX(0.99); }
 }
 
-.snowflake:nth-child(6) {
-  left: 70%;
-  animation-duration: 9s;
-  animation-delay: 5s;
+/* Weekly Ranking Frame (Top Left) */
+.weekly-ranking {
+  position: absolute;
+  z-index: 6;
+  top: clamp(12px, 2.2vh, 24px);
+  left: clamp(12px, 2vw, 32px);
+  width: clamp(164px, 13vw, 198px);
+  aspect-ratio: 4 / 5;
+  padding: clamp(32px, 3vw, 42px) clamp(24px, 2.2vw, 32px);
+  color: #f4ead6;
+  background: url('/img/christmas/ranking-frame.svg') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.62));
+  pointer-events: none;
+}
+.weekly-ranking-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+  color: var(--hearth-gold-light);
+  font: 700 10px 'Playfair Display', Georgia, serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.weekly-ranking ol {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.weekly-ranking li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding-top: 4px;
+  border-top: 1px solid rgba(223, 175, 83, 0.18);
+}
+.weekly-rank-mark {
+  color: #f7dc94;
+  font: 700 13px/1 Georgia, serif;
+  text-align: center;
+}
+.weekly-ranking li:nth-child(2) .weekly-rank-mark { color: #d6e4e8; }
+.weekly-ranking li:nth-child(3) .weekly-rank-mark { color: #d1965c; }
+.weekly-attendee-name {
+  overflow: hidden;
+  color: #f7efe0;
+  font: 600 10.5px/1.2 'Inter', sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.weekly-attendance-days {
+  color: #ccb992;
+  font: 600 9.5px 'Inter', sans-serif;
+  white-space: nowrap;
+}
+.weekly-ranking .weekly-ranking-empty {
+  display: block;
+  grid-column: 1 / -1;
+  color: var(--hearth-muted);
+  font: 10px 'Inter', sans-serif;
 }
 
-.snowflake:nth-child(7) {
-  left: 80%;
-  animation-duration: 13s;
-  animation-delay: 2.5s;
+/* Christmas Tree & Presents (Left Side) */
+.tree-prop {
+  position: absolute;
+  z-index: 3;
+  bottom: 42px;
+  left: clamp(-24px, 0.5vw, 24px);
+  height: clamp(290px, 55vh, 520px);
+  aspect-ratio: 460 / 660;
+  pointer-events: none;
+}
+.tree-prop img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.tree-ambient-glow {
+  position: absolute;
+  z-index: 0;
+  inset: 5% 8% 15%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 212, 112, 0.24) 0%, rgba(220, 140, 48, 0.08) 55%, transparent 78%);
+  filter: blur(12px);
+}
+.tree-lights {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+}
+.tree-bulb {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bulb-color, #ffe394);
+  box-shadow: 0 0 8px 2px var(--bulb-color, #ffe394), 0 0 16px var(--bulb-color, #ffb84d);
+  transform: translate(-50%, -50%);
+  animation: bulb-twinkle var(--twinkle-dur, 2.2s) ease-in-out var(--twinkle-delay, 0s) infinite alternate;
 }
 
-.snowflake:nth-child(8) {
-  left: 90%;
-  animation-duration: 10.5s;
-  animation-delay: 4.5s;
+@keyframes bulb-twinkle {
+  0%, 30% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.75); }
+  70%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1.22); }
 }
 
-@keyframes fall {
-  to {
-    top: 110%;
-    transform: translateX(100px) rotate(360deg);
+/* Snowy Winter Window (Right Upper Wall) */
+.window-prop {
+  position: absolute;
+  z-index: 2;
+  top: clamp(16px, 4.5vh, 52px);
+  right: clamp(12px, 2.4vw, 44px);
+  width: clamp(170px, 16vw, 255px);
+  aspect-ratio: 360 / 440;
+  pointer-events: none;
+}
+.window-prop img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.window-snow {
+  position: absolute;
+  z-index: 2;
+  top: 9.5%;
+  left: 10.5%;
+  right: 10.5%;
+  bottom: 11%;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.window-flake {
+  position: absolute;
+  top: -10px;
+  width: var(--flake-size, 4px);
+  height: var(--flake-size, 4px);
+  border-radius: 50%;
+  background: rgba(240, 248, 255, 0.85);
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.7);
+  animation: window-snowfall var(--fall-dur, 6s) linear var(--fall-delay, 0s) infinite;
+}
+
+@keyframes window-snowfall {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  12% { opacity: 0.9; }
+  88% { opacity: 0.85; }
+  100% { transform: translateY(320px) translateX(var(--drift, 14px)); opacity: 0; }
+}
+
+/* Cozy Brass Lantern & Firewood Bundle (Lower Right Floor) */
+.hearth-lantern {
+  position: absolute;
+  z-index: 3;
+  bottom: 44px;
+  right: clamp(24px, 4vw, 82px);
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  pointer-events: none;
+}
+.lantern-glow {
+  position: absolute;
+  left: -18px;
+  bottom: 6px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 194, 92, 0.42) 0%, rgba(255, 138, 43, 0.12) 55%, transparent 75%);
+  animation: candle-glow 2s ease-in-out infinite alternate;
+}
+.lantern-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 44px;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.7));
+}
+.lantern-ring {
+  width: 14px;
+  height: 10px;
+  border: 2.5px solid #c9973b;
+  border-radius: 50%;
+  margin-bottom: -2px;
+}
+.lantern-cap {
+  width: 38px;
+  height: 12px;
+  border-radius: 10px 10px 3px 3px;
+  background: linear-gradient(180deg, #4b3822, #23190d);
+  border: 1.5px solid #c9973b;
+}
+.lantern-glass {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  width: 32px;
+  height: 46px;
+  padding-bottom: 8px;
+  border-left: 3px solid #2b2012;
+  border-right: 3px solid #2b2012;
+  background: linear-gradient(180deg, rgba(255, 224, 150, 0.25), rgba(255, 174, 66, 0.45));
+  box-shadow: inset 0 0 12px rgba(255, 198, 92, 0.55);
+}
+.lantern-flame {
+  width: 8px;
+  height: 15px;
+  border-radius: 55% 45% 50% 50%;
+  background: radial-gradient(ellipse at 50% 70%, #fff9db 0 28%, #ffbe48 58%, #f06e1e 100%);
+  box-shadow: 0 0 10px #ffb83f;
+  animation: candle-flicker 1.3s ease-in-out infinite alternate;
+}
+.lantern-base {
+  width: 40px;
+  height: 9px;
+  border-radius: 2px 2px 4px 4px;
+  background: linear-gradient(180deg, #3c2b17, #1c1309);
+  border: 1px solid #b88732;
+}
+.firewood-bundle {
+  position: relative;
+  width: 78px;
+  height: 44px;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.68));
+}
+.firewood-bundle .log {
+  position: absolute;
+  width: 46px;
+  height: 22px;
+  border-radius: 11px;
+  border: 1.5px solid #1c0f08;
+  background: linear-gradient(180deg, #5c3d28 0%, #342014 60%, #1d1008 100%);
+}
+.firewood-bundle .log::after {
+  content: '';
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  width: 14px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #b58c63 28%, #825d3c 72%, #472e1b 100%);
+}
+.firewood-bundle .log-1 { left: 0; bottom: 0; }
+.firewood-bundle .log-2 { right: 0; bottom: 0; }
+.firewood-bundle .log-3 { left: 16px; bottom: 17px; }
+
+@keyframes candle-glow {
+  from { opacity: 0.65; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1.1); }
+}
+@keyframes candle-flicker {
+  0% { transform: rotate(-4deg) scale(0.94, 1.03); }
+  50% { transform: rotate(4deg) scale(1.06, 0.96); }
+  100% { transform: rotate(-2deg) scale(0.98, 1.05); }
+}
+
+/* Centerpiece Fireplace Stage */
+.fireplace-stage {
+  position: relative;
+  z-index: 4;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 6px clamp(12px, 4vw, 64px) 0;
+}
+
+.fireplace-wrapper {
+  position: relative;
+  height: min(100%, calc(72vw / 1.304));
+  max-width: 100%;
+  max-height: 780px;
+  aspect-ratio: 1200 / 920;
+  margin-bottom: 12px;
+}
+
+.fireplace-art {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Twinkling Garland Lights on Mantel */
+.mantel-lights {
+  position: absolute;
+  z-index: 3;
+  top: 23.2%;
+  left: 11%;
+  right: 11%;
+  height: 5.5%;
+  pointer-events: none;
+}
+.mantel-bulb {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bulb-color, #ffe8a3);
+  box-shadow: 0 0 8px 2px var(--bulb-color, #ffd36b), 0 0 15px rgba(255, 192, 72, 0.75);
+  transform: translate(-50%, -50%);
+  animation: bulb-twinkle var(--twinkle-dur, 2.4s) ease-in-out var(--twinkle-delay, 0s) infinite alternate;
+}
+
+/* Live Firebox Flames & Embers */
+.firebox-live {
+  position: absolute;
+  z-index: 2;
+  left: 29.8%;
+  right: 29.8%;
+  top: 56.8%;
+  bottom: 9.2%;
+  border-radius: 50% 50% 4% 4% / 38% 38% 4% 4%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fire-ambient-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 78%, rgba(255, 166, 56, 0.62) 0%, rgba(255, 92, 18, 0.34) 44%, transparent 78%);
+  animation: fire-glow-pulse 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes fire-glow-pulse {
+  0% { opacity: 0.72; transform: scale(0.97); }
+  50% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 0.82; transform: scale(0.99); }
+}
+
+.flame-cluster {
+  position: absolute;
+  left: 50%;
+  bottom: 13%;
+  width: 66%;
+  height: 68%;
+  transform: translateX(-50%);
+}
+
+.flame {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform-origin: 50% 95%;
+  border-radius: 50% 50% 35% 35% / 72% 72% 28% 28%;
+  filter: blur(1.5px);
+  mix-blend-mode: screen;
+}
+
+.flame-back {
+  width: 58%;
+  height: 88%;
+  margin-left: -29%;
+  background: radial-gradient(ellipse at 50% 78%, #ffaa2b 0%, #ff5a0a 48%, rgba(214, 42, 6, 0.15) 85%, transparent 100%);
+  animation: flame-dance-a 1.45s ease-in-out infinite alternate;
+}
+.flame-left {
+  width: 34%;
+  height: 70%;
+  margin-left: -38%;
+  background: radial-gradient(ellipse at 50% 80%, #ffd56b 0%, #ff7b14 55%, rgba(214, 45, 8, 0.1) 90%, transparent 100%);
+  animation: flame-dance-b 1.15s ease-in-out -0.4s infinite alternate;
+}
+.flame-right {
+  width: 34%;
+  height: 68%;
+  margin-left: 4%;
+  background: radial-gradient(ellipse at 50% 80%, #ffd56b 0%, #ff7312 55%, rgba(214, 45, 8, 0.1) 90%, transparent 100%);
+  animation: flame-dance-c 1.25s ease-in-out -0.7s infinite alternate;
+}
+.flame-center {
+  width: 38%;
+  height: 94%;
+  margin-left: -19%;
+  background: radial-gradient(ellipse at 50% 78%, #fff1a8 0%, #ff9d24 46%, rgba(242, 68, 12, 0.15) 88%, transparent 100%);
+  animation: flame-dance-a 0.95s ease-in-out -0.2s infinite alternate;
+}
+.flame-core {
+  width: 24%;
+  height: 52%;
+  margin-left: -12%;
+  background: radial-gradient(ellipse at 50% 80%, #ffffff 0%, #fff0a6 38%, rgba(255, 162, 46, 0.2) 82%, transparent 100%);
+  animation: flame-dance-b 0.78s ease-in-out -0.1s infinite alternate;
+}
+
+@keyframes flame-dance-a {
+  0% { transform: scale(0.95, 0.96) skewX(-3deg) rotate(-2deg); opacity: 0.88; }
+  45% { transform: scale(1.04, 1.07) skewX(3deg) rotate(2deg); opacity: 1; }
+  100% { transform: scale(0.98, 1.02) skewX(-2deg) rotate(-1deg); opacity: 0.92; }
+}
+@keyframes flame-dance-b {
+  0% { transform: scale(1.02, 0.92) skewX(4deg) rotate(3deg); opacity: 0.85; }
+  55% { transform: scale(0.94, 1.08) skewX(-4deg) rotate(-3deg); opacity: 0.98; }
+  100% { transform: scale(1.03, 0.98) skewX(2deg) rotate(1deg); opacity: 0.9; }
+}
+@keyframes flame-dance-c {
+  0% { transform: scale(0.96, 1.04) skewX(-4deg) rotate(-2deg); opacity: 0.9; }
+  60% { transform: scale(1.05, 0.93) skewX(4deg) rotate(3deg); opacity: 1; }
+  100% { transform: scale(0.97, 1.01) skewX(-1deg) rotate(-1deg); opacity: 0.86; }
+}
+
+.ember-sparks {
+  position: absolute;
+  inset: 0;
+}
+.ember-spark {
+  position: absolute;
+  bottom: 16%;
+  left: var(--spark-x, 50%);
+  width: var(--spark-size, 3px);
+  height: var(--spark-size, 3px);
+  border-radius: 50%;
+  background: #ffd970;
+  box-shadow: 0 0 6px #ff8c24;
+  opacity: 0;
+  animation: spark-rise var(--spark-dur, 2.8s) ease-out var(--spark-delay, 0s) infinite;
+}
+
+@keyframes spark-rise {
+  0% { transform: translate(0, 0) scale(1); opacity: 0; }
+  15% { opacity: 0.95; }
+  75% { opacity: 0.7; }
+  100% { transform: translate(var(--spark-drift, 14px), -140px) scale(0.25); opacity: 0; }
+}
+
+/* Mantel Stockings Carousel */
+.mantel-window {
+  position: absolute;
+  z-index: 5;
+  left: 7%;
+  right: 7%;
+  top: 29.5%;
+  height: 27%;
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: none;
+  outline: none;
+}
+.mantel-window::-webkit-scrollbar { display: none; }
+
+.mantel-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.mantel-page {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(6px, 1.15vw, 18px);
+  padding: 0 2%;
+}
+
+/* Individual Hanging Stocking + Photo Pin */
+.stocking-card {
+  position: relative;
+  flex: 0 1 138px;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 58% 0%;
+  animation: stocking-sway var(--sway-dur, 5.2s) ease-in-out var(--sway-delay, 0s) infinite alternate;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+.stocking-card:hover {
+  animation-play-state: paused;
+  filter: drop-shadow(0 0 14px rgba(255, 206, 110, 0.38));
+  z-index: 8;
+}
+
+@keyframes stocking-sway {
+  0% { transform: rotate(calc(var(--base-tilt, 0deg) - 1.3deg)); }
+  100% { transform: rotate(calc(var(--base-tilt, 0deg) + 1.3deg)); }
+}
+
+/* Brass Hook Clipping onto Mantel Wood */
+.brass-hook {
+  position: relative;
+  z-index: 3;
+  width: 12px;
+  height: 14px;
+  margin-left: 24%;
+  margin-bottom: -8px;
+  border-radius: 3px 3px 6px 6px;
+  background: linear-gradient(180deg, #fae092 0%, #c9963a 55%, #755013 100%);
+  border: 1px solid #452e09;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.65);
+}
+.brass-hook::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #4e340a;
+  transform: translateX(-50%);
+}
+
+.stocking-visual {
+  position: relative;
+  height: 82%;
+  max-width: 100%;
+  aspect-ratio: 220 / 310;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.6));
+}
+.stocking-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Circular Enamel & Brass Photo Pin Pinned to Stocking */
+.photo-pin {
+  position: absolute;
+  z-index: 4;
+  top: 33%;
+  left: 50%;
+  width: 58%;
+  aspect-ratio: 1 / 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(145deg, #f9df91 0%, #c99438 45%, #765011 100%);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.68),
+    inset 0 1px 2px rgba(255, 250, 224, 0.8),
+    0 0 0 1.5px rgba(58, 37, 8, 0.9);
+}
+
+/* Top Pin Clasp / Needle Detail */
+.pin-clasp {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 14px;
+  height: 10px;
+  transform: translateX(-50%);
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, #ffe79e, #a87724);
+  border: 1px solid #4e340a;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.55);
+}
+.pin-clasp::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #b81e2c;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6);
+  transform: translateX(-50%);
+}
+
+.pin-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 35% 30%, #6d141e, #2b070c 85%);
+  border: 1.5px solid rgba(56, 36, 7, 0.85);
+}
+
+/* Subtle glass sheen on the badge */
+.pin-inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.06) 42%, transparent 55%);
+  pointer-events: none;
+}
+
+.pin-photo, .pin-initial {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pin-photo {
+  display: block;
+  object-fit: cover;
+}
+.pin-initial {
+  display: grid;
+  place-items: center;
+  color: #fae5a8;
+  font: 700 clamp(16px, 1.8vw, 26px)/1 'Playfair Display', Georgia, serif;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+}
+.pin-photo[hidden], .pin-initial[hidden] { display: none; }
+
+/* Live Presence Jewel on Pin Rim */
+.pin-status {
+  position: absolute;
+  z-index: 6;
+  right: -1px;
+  bottom: 1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid #2b1d07;
+  background: #58d67a;
+  box-shadow: 0 0 8px rgba(88, 214, 122, 0.95);
+}
+.pin-status.status-inactive {
+  background: #9f8b70;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.75);
+}
+
+/* Parchment Name Tag Below Stocking */
+.stocking-nametag {
+  position: relative;
+  z-index: 6;
+  max-width: 100%;
+  margin-top: -4px;
+  padding: 3px 8px;
+  border: 1px solid rgba(182, 134, 58, 0.85);
+  border-radius: 3px;
+  background: linear-gradient(180deg, #faf1de 0%, #e5d4b1 100%);
+  color: #2b170b;
+  box-shadow: 0 3px 7px rgba(0, 0, 0, 0.62);
+  font: 700 clamp(9.5px, 0.95vw, 12.5px)/1.2 'Playfair Display', Georgia, serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Empty Hearth State */
+.empty-hearth {
+  align-self: center;
+  max-width: 410px;
+  padding: 14px 22px;
+  text-align: center;
+  border-radius: 6px;
+  border: 1px solid rgba(223, 175, 83, 0.45);
+  background: rgba(15, 22, 17, 0.84);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.58);
+}
+.empty-hearth > span { font-size: 22px; }
+.empty-hearth h3 {
+  margin: 4px 0;
+  color: var(--hearth-gold-light);
+  font: 700 16px 'Playfair Display', Georgia, serif;
+}
+.empty-hearth p {
+  margin: 0;
+  color: var(--hearth-muted);
+  font-size: 11.5px;
+}
+
+/* Bottom Mantel Navigation Bar */
+.mantel-navigation {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 48px;
+  width: 100%;
+  padding: 4px 12px 8px;
+  background: linear-gradient(0deg, rgba(7, 10, 8, 0.94) 48%, rgba(7, 10, 8, 0.65) 82%, transparent);
+}
+.mantel-arrow {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(223, 175, 83, 0.48);
+  border-radius: 50%;
+  background: rgba(16, 24, 19, 0.85);
+  color: var(--hearth-gold-light);
+  font-size: 17px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.mantel-arrow:hover:not(:disabled) {
+  background: rgba(158, 27, 41, 0.8);
+  transform: scale(1.06);
+}
+.mantel-arrow:disabled { opacity: 0.3; cursor: default; }
+
+.mantel-indicator {
+  min-width: 140px;
+  text-align: center;
+  color: #e6d7bb;
+  font: 600 10px 'Playfair Display', Georgia, serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.shortcut-hint {
+  display: block;
+  margin-top: 2px;
+  color: rgba(214, 198, 168, 0.65);
+  font: 9px 'Inter', sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* Arrival Toast Notification */
+.hearth-toast-container {
+  position: fixed;
+  z-index: 30;
+  right: 20px;
+  bottom: 58px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.hearth-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: 1px solid rgba(247, 220, 148, 0.55);
+  background: linear-gradient(135deg, rgba(22, 36, 27, 0.96), rgba(15, 22, 17, 0.96));
+  color: #fbf3e4;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  font: 600 12.5px 'Inter', sans-serif;
+  animation: toast-in 0.35s ease forwards;
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1120px) {
+  .weekly-ranking {
+    top: 8px;
+    right: 12px;
+    left: 12px;
+    display: flex;
+    width: auto;
+    height: 48px;
+    aspect-ratio: auto;
+    align-items: center;
+    gap: 14px;
+    padding: 6px 14px;
+    border: 1px solid rgba(223, 175, 83, 0.45);
+    border-radius: 6px;
+    background: linear-gradient(145deg, rgba(16, 26, 20, 0.92), rgba(11, 17, 13, 0.9));
   }
+  .weekly-ranking-heading { flex: 0 0 auto; margin: 0; font-size: 9px; }
+  .weekly-ranking ol { flex: 1; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .weekly-ranking li { grid-template-columns: 14px minmax(0, 1fr) auto; gap: 4px; padding: 0; border: 0; }
+
+  .tree-prop { height: clamp(230px, 44vh, 380px); left: -34px; }
+  .window-prop { top: 64px; width: clamp(135px, 16vw, 190px); }
+  .fireplace-wrapper { height: min(92%, calc(82vw / 1.304)); }
 }
 
-/* Header Overrides */
-header h1 {
-  color: var(--xmas-gold);
-  text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
-  letter-spacing: 1px;
+@media (max-width: 740px) {
+  .hearth-header { width: 100%; max-width: 100vw; min-height: 58px; padding: 6px 10px; gap: 6px; }
+  .brand-mark { font-size: 18px; flex-shrink: 0; }
+  .hearth-brand { flex: 1 1 0; gap: 7px; min-width: 0; }
+  .hearth-brand .eyebrow { display: none; }
+  .hearth-brand h1 { font-size: 12.5px; line-height: 1.15; white-space: normal; }
+  .hearth-clock, .hearth-audio-btn .audio-label, .live-count span:last-child { display: none; }
+  .hearth-meta { gap: 5px; flex-shrink: 0; }
+  .live-count { padding: 3px 7px; gap: 4px; font-size: 10px; }
+  .live-count strong { font-size: 13px; }
+  .hearth-audio-btn { padding: 5px 7px; font-size: 11px; }
+  .summon-button { padding: 6px 8px; font-size: 9px; }
+
+  .hearth-experience { width: 100%; max-width: 100vw; height: calc(100vh - 58px); min-height: 420px; }
+  .hearth-room { width: 100%; max-width: 100vw; overflow: hidden; }
+  .tree-prop, .window-prop, .hearth-lantern { display: none; }
+
+  .weekly-ranking {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    max-width: calc(100vw - 16px);
+    height: 38px;
+    padding: 5px 8px;
+    gap: 6px;
+    overflow: hidden;
+  }
+  .weekly-ranking-heading { font-size: 8px; letter-spacing: 0.06em; }
+  .weekly-ranking-heading span { display: none; }
+  .weekly-ranking ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; min-width: 0; }
+  .weekly-ranking li:nth-child(n + 4) { display: none; }
+  .weekly-attendee-name { font-size: 9px; }
+  .weekly-attendance-days { font-size: 8px; }
+
+  .fireplace-stage { width: 100%; max-width: 100vw; padding: 52px 8px 10px; align-items: flex-end; overflow: hidden; }
+  .fireplace-wrapper {
+    width: 100%;
+    max-width: calc(100vw - 16px);
+    height: auto;
+    max-height: calc(100% - 8px);
+    margin-bottom: 0;
+  }
+  .mantel-window { left: 6%; right: 6%; top: 29.2%; height: 28%; }
+  .stocking-card { flex: 0 1 22%; }
+  .photo-pin { padding: 2px; }
+  .pin-clasp { top: -5px; width: 10px; height: 7px; }
+  .pin-status { width: 7px; height: 7px; }
+  .stocking-nametag { padding: 1.5px 4px; font-size: 8px; }
 }
 
-.current-time {
-  color: var(--xmas-white);
-  text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
-}
-
-.date {
-  color: rgba(255, 255, 255, 0.9);
-  font-style: italic;
-}
-
-.register-button {
-  background: linear-gradient(135deg, var(--xmas-red), #8b0000);
-  border: 1px solid rgba(255, 215, 0, 0.5);
-  box-shadow: 0 4px 15px rgba(196, 30, 58, 0.4);
-}
-
-.register-button:hover {
-  background: linear-gradient(135deg, #d92645, #a00000);
-  box-shadow: 0 6px 20px rgba(196, 30, 58, 0.6);
-}
-
-/* Card/Container Background Overrides */
-.stat-card,
-.column,
-.right-section,
-.person-card,
-.podium-item,
-.recent-item {
-  background: rgba(255, 255, 255, 0.1);
-  /* Frosted glass */
-  border: 1px solid rgba(255, 215, 0, 0.2);
-  /* Gold subtle border */
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-}
-
-/* Specific Stat Card Styling */
-.stat-number {
-  color: var(--xmas-gold);
-}
-
-.stat-label {
-  color: #e0e0e0;
-}
-
-/* Section Headers */
-.section-header {
-  border-bottom-color: rgba(255, 215, 0, 0.3);
-  color: var(--xmas-gold);
-}
-
-/* Person Avatars to Green/Red */
-.person-avatar {
-  background: linear-gradient(135deg, var(--xmas-red), var(--xmas-green));
-  border: 2px solid rgba(255, 215, 0, 0.3);
-}
-
-.person-card.status-active .person-avatar {
-  background: linear-gradient(135deg, #27ae60, #2ecc71);
-}
-
-/* Last Week Winner Badge */
-.last-week-winner {
-  background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(196, 30, 58, 0.2));
-  border: 2px solid var(--xmas-gold);
-}
-
-.badge-label {
-  color: var(--xmas-gold);
-}
-
-/* Empty States */
-.empty-state {
-  color: rgba(255, 255, 255, 0.7);
-  font-style: italic;
-}
-
-/* Scrollbars */
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 215, 0, 0.3) !important;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 215, 0, 0.6) !important;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

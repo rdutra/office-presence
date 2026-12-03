@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 310" width="220" height="310">
+  <defs>
+    <pattern id="tartanPlaid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <rect width="36" height="36" fill="#8b1622"/>
+      <rect x="0" y="0" width="14" height="36" fill="#164227" fill-opacity="0.72"/>
+      <rect x="0" y="0" width="36" height="14" fill="#164227" fill-opacity="0.58"/>
+      <rect x="22" y="0" width="4" height="36" fill="#11291b" fill-opacity="0.65"/>
+      <rect x="0" y="22" width="36" height="4" fill="#11291b" fill-opacity="0.65"/>
+      <line x1="7" y1="0" x2="7" y2="36" stroke="#e4b556" stroke-width="1.3" stroke-opacity="0.8"/>
+      <line x1="0" y1="7" x2="36" y2="7" stroke="#e4b556" stroke-width="1.3" stroke-opacity="0.8"/>
+    </pattern>
+    <filter id="woolTexture" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.48" numOctaves="3" seed="31" result="noise"/>
+      <feColorMatrix type="matrix" values="0.2 0 0 0 0  0.15 0 0 0 0  0.12 0 0 0 0  0 0 0 0.24 0" in="noise" result="grain"/>
+      <feBlend mode="multiply" in="SourceGraphic" in2="grain" result="lit"/>
+      <feComposite in="lit" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <filter id="sherpaFluff" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="4" seed="9" result="turbulence"/>
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="softShadow" x="-15%" y="-10%" width="130%" height="125%">
+      <feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#050202" flood-opacity="0.52"/>
+    </filter>
+    <linearGradient id="tartanShade" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#000000" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.48"/>
+    </linearGradient>
+    <linearGradient id="sherpaCuff" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2e6cf"/>
+      <stop offset="55%" stop-color="#d8c7a8"/>
+      <stop offset="100%" stop-color="#b09d7c"/>
+    </linearGradient>
+    <linearGradient id="suedePatch" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#305d3f"/>
+      <stop offset="100%" stop-color="#142d1c"/>
+    </linearGradient>
+    <linearGradient id="brassLoop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7da88"/>
+      <stop offset="50%" stop-color="#c89538"/>
+      <stop offset="100%" stop-color="#7c5415"/>
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#softShadow)">
+    <path d="M144 36 C144 13, 168 13, 168 36" fill="none" stroke="url(#brassLoop)" stroke-width="5.5" stroke-linecap="round"/>
+
+    <g filter="url(#woolTexture)">
+      <path d="M58 76 L160 76 L158 182 C158 212, 162 232, 148 256 C132 283, 88 296, 52 292 C23 288, 12 268, 16 245 C20 222, 42 210, 56 196 C62 188, 60 165, 58 76 Z" fill="url(#tartanPlaid)" stroke="#24090b" stroke-width="2"/>
+      <path d="M58 76 L160 76 L158 182 C158 212, 162 232, 148 256 C132 283, 88 296, 52 292 C23 288, 12 268, 16 245 C20 222, 42 210, 56 196 C62 188, 60 165, 58 76 Z" fill="url(#tartanShade)"/>
+    </g>
+
+    <!-- Evergreen Velvet Heel & Toe -->
+    <path d="M149 182 C164 198, 166 226, 150 245 C135 234, 130 208, 149 182 Z" fill="url(#suedePatch)" stroke="#0d1e13" stroke-width="1.5"/>
+    <path d="M49 214 C23 224, 11 246, 17 268 C23 286, 42 292, 62 291 C48 268, 45 240, 49 214 Z" fill="url(#suedePatch)" stroke="#0d1e13" stroke-width="1.5"/>
+
+    <!-- Oatmeal Sherpa Cuff -->
+    <g filter="url(#sherpaFluff)">
+      <path d="M48 34 Q109 29 170 34 C174 52, 173 72, 167 84 Q109 92 51 84 C45 72, 44 52, 48 34 Z" fill="url(#sherpaCuff)" stroke="#8c7a5c" stroke-width="1.8"/>
+    </g>
+    <path d="M54 84 Q109 90 164 84" fill="none" stroke="#d19d3e" stroke-width="3"/>
+  </g>
+</svg>

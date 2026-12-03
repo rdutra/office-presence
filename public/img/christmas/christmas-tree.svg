@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 660" width="460" height="660">
+  <defs>
+    <filter id="treeShadow" x="-15%" y="-10%" width="130%" height="125%">
+      <feDropShadow dx="4" dy="10" stdDeviation="10" flood-color="#050806" flood-opacity="0.7"/>
+    </filter>
+    <filter id="pineTex" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.22 0.35" numOctaves="3" seed="17" result="noise"/>
+      <feDiffuseLighting in="noise" lighting-color="#a8d4ad" surfaceScale="1.5" result="light">
+        <feDistantLight azimuth="65" elevation="55"/>
+      </feDiffuseLighting>
+      <feBlend mode="multiply" in="SourceGraphic" in2="light" result="lit"/>
+      <feComposite in="lit" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <filter id="starGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <linearGradient id="firDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e4b2a"/>
+      <stop offset="55%" stop-color="#12311b"/>
+      <stop offset="100%" stop-color="#091a0e"/>
+    </linearGradient>
+    <linearGradient id="firMid" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#2c673b"/>
+      <stop offset="55%" stop-color="#184023"/>
+      <stop offset="100%" stop-color="#0c2413"/>
+    </linearGradient>
+    <linearGradient id="firLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c824e"/>
+      <stop offset="65%" stop-color="#1f512c"/>
+      <stop offset="100%" stop-color="#0f2c17"/>
+    </linearGradient>
+    <radialGradient id="baubleRed" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ff8a92"/>
+      <stop offset="30%" stop-color="#cc1c2c"/>
+      <stop offset="85%" stop-color="#750912"/>
+      <stop offset="100%" stop-color="#450409"/>
+    </radialGradient>
+    <radialGradient id="baubleGold" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#fff4c2"/>
+      <stop offset="32%" stop-color="#e3ad42"/>
+      <stop offset="85%" stop-color="#946515"/>
+      <stop offset="100%" stop-color="#5a3b08"/>
+    </radialGradient>
+    <radialGradient id="baubleEmerald" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#a2f0ba"/>
+      <stop offset="32%" stop-color="#208a4c"/>
+      <stop offset="85%" stop-color="#0d4a26"/>
+      <stop offset="100%" stop-color="#062613"/>
+    </radialGradient>
+    <linearGradient id="starGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff6c7"/>
+      <stop offset="45%" stop-color="#f2be49"/>
+      <stop offset="100%" stop-color="#9e6d14"/>
+    </linearGradient>
+    <linearGradient id="skirtVelvet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#941825"/>
+      <stop offset="100%" stop-color="#4b0910"/>
+    </linearGradient>
+    <linearGradient id="trunkWood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3d2414"/>
+      <stop offset="50%" stop-color="#5b3821"/>
+      <stop offset="100%" stop-color="#261409"/>
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#treeShadow)">
+    <!-- Velvet Tree Skirt & Trunk -->
+    <ellipse cx="230" cy="605" rx="170" ry="34" fill="url(#skirtVelvet)" stroke="#dcb15a" stroke-width="3"/>
+    <rect x="206" y="510" width="48" height="90" rx="4" fill="url(#trunkWood)"/>
+
+    <!-- Tiered Pine Foliage -->
+    <g filter="url(#pineTex)">
+      <!-- Bottom Tier -->
+      <path d="M230 375 C165 435, 85 485, 36 530 C82 544, 145 538, 175 524 C190 546, 215 552, 230 548 C245 552, 270 546, 285 524 C315 538, 378 544, 424 530 C375 485, 295 435, 230 375 Z" fill="url(#firDark)" stroke="#07150b" stroke-width="2"/>
+      <!-- Tier 4 -->
+      <path d="M230 305 C170 365, 102 415, 58 462 C102 475, 155 470, 185 456 C202 475, 218 478, 230 475 C242 478, 258 475, 275 456 C305 470, 358 475, 402 462 C358 415, 290 365, 230 305 Z" fill="url(#firMid)" stroke="#08180c" stroke-width="2"/>
+      <!-- Tier 3 -->
+      <path d="M230 230 C178 286, 120 338, 80 385 C120 398, 165 394, 194 380 C208 396, 220 398, 230 396 C240 398, 252 396, 266 380 C295 394, 340 398, 380 385 C340 338, 282 286, 230 230 Z" fill="url(#firDark)" stroke="#08180c" stroke-width="2"/>
+      <!-- Tier 2 -->
+      <path d="M230 155 C186 206, 140 255, 108 302 C142 315, 178 310, 202 298 C214 312, 224 314, 230 312 C236 314, 246 312, 258 298 C282 310, 318 315, 352 302 C320 255, 274 206, 230 155 Z" fill="url(#firMid)" stroke="#0a1d0f" stroke-width="2"/>
+      <!-- Top Crown Tier -->
+      <path d="M230 78 C196 125, 162 175, 138 220 C166 232, 194 228, 212 218 C220 228, 226 230, 230 228 C234 230, 240 228, 248 218 C266 228, 294 232, 322 220 C298 175, 264 125, 230 78 Z" fill="url(#firLight)" stroke="#0b2111" stroke-width="2"/>
+    </g>
+
+    <!-- Draped Gold Ribbon Garland -->
+    <g fill="none" stroke="#e4b756" stroke-linecap="round" opacity="0.88">
+      <path d="M174 166 Q230 198 286 166" stroke-width="4.5" stroke-dasharray="2 7"/>
+      <path d="M144 248 Q230 290 316 248" stroke-width="5" stroke-dasharray="2 7"/>
+      <path d="M114 334 Q230 384 346 334" stroke-width="5.5" stroke-dasharray="2 7"/>
+      <path d="M88 422 Q230 478 372 422" stroke-width="6" stroke-dasharray="2 7"/>
+      <path d="M64 504 Q230 562 396 504" stroke-width="6.5" stroke-dasharray="2 7"/>
+    </g>
+
+    <!-- Glossy Glass Ornaments -->
+    <g>
+      <circle cx="204" cy="186" r="10" fill="url(#baubleRed)"/>
+      <circle cx="258" cy="202" r="11" fill="url(#baubleGold)"/>
+      <circle cx="174" cy="264" r="12" fill="url(#baubleGold)"/>
+      <circle cx="236" cy="278" r="13" fill="url(#baubleRed)"/>
+      <circle cx="290" cy="258" r="11" fill="url(#baubleEmerald)"/>
+      <circle cx="144" cy="348" r="14" fill="url(#baubleRed)"/>
+      <circle cx="206" cy="364" r="13" fill="url(#baubleEmerald)"/>
+      <circle cx="268" cy="356" r="14" fill="url(#baubleGold)"/>
+      <circle cx="322" cy="346" r="12" fill="url(#baubleRed)"/>
+      <circle cx="114" cy="436" r="15" fill="url(#baubleGold)"/>
+      <circle cx="184" cy="452" r="15" fill="url(#baubleRed)"/>
+      <circle cx="250" cy="442" r="14" fill="url(#baubleEmerald)"/>
+      <circle cx="316" cy="446" r="15" fill="url(#baubleRed)"/>
+      <circle cx="366" cy="430" r="13" fill="url(#baubleGold)"/>
+      <circle cx="90" cy="508" r="15" fill="url(#baubleRed)"/>
+      <circle cx="158" cy="518" r="16" fill="url(#baubleGold)"/>
+      <circle cx="228" cy="524" r="15" fill="url(#baubleRed)"/>
+      <circle cx="298" cy="518" r="16" fill="url(#baubleEmerald)"/>
+      <circle cx="372" cy="506" r="15" fill="url(#baubleGold)"/>
+    </g>
+
+    <!-- Golden Star Topper -->
+    <g filter="url(#starGlow)">
+      <polygon points="230,22 241,54 275,54 248,74 258,106 230,86 202,106 212,74 185,54 219,54" fill="url(#starGold)" stroke="#754c08" stroke-width="1.8"/>
+    </g>
+
+    <!-- Wrapped Presents Around Base -->
+    <!-- Present 1 (Left Red & Gold) -->
+    <g transform="translate(76, 558)">
+      <rect x="0" y="14" width="74" height="58" rx="4" fill="#9c1826" stroke="#45070e" stroke-width="2"/>
+      <rect x="-3" y="8" width="80" height="14" rx="3" fill="#b82232" stroke="#45070e" stroke-width="2"/>
+      <rect x="30" y="8" width="14" height="64" fill="#e6b753"/>
+      <rect x="0" y="34" width="74" height="12" fill="#e6b753"/>
+      <path d="M37 8 C24 -8, 12 -2, 22 8 Z M37 8 C50 -8, 62 -2, 52 8 Z" fill="#f3ca6b" stroke="#855a14" stroke-width="1.2"/>
+    </g>
+    <!-- Present 2 (Center-Left Emerald & Cream) -->
+    <g transform="translate(154, 578)">
+      <rect x="0" y="10" width="64" height="46" rx="4" fill="#195430" stroke="#0a2615" stroke-width="2"/>
+      <rect x="-2" y="5" width="68" height="12" rx="3" fill="#236b3f" stroke="#0a2615" stroke-width="2"/>
+      <rect x="26" y="5" width="12" height="51" fill="#f2e6cf"/>
+      <path d="M32 5 C20 -9, 10 -4, 19 5 Z M32 5 C44 -9, 54 -4, 45 5 Z" fill="#fff8eb" stroke="#998b73" stroke-width="1.2"/>
+    </g>
+    <!-- Present 3 (Right Gold & Crimson Ribbon) -->
+    <g transform="translate(274, 560)">
+      <rect x="0" y="12" width="78" height="56" rx="4" fill="#c79538" stroke="#5e420e" stroke-width="2"/>
+      <rect x="-3" y="7" width="84" height="14" rx="3" fill="#deb052" stroke="#5e420e" stroke-width="2"/>
+      <rect x="32" y="7" width="14" height="61" fill="#a81b29"/>
+      <rect x="0" y="33" width="78" height="12" fill="#a81b29"/>
+      <path d="M39 7 C25 -10, 12 -3, 22 7 Z M39 7 C53 -10, 66 -3, 56 7 Z" fill="#c72838" stroke="#590a12" stroke-width="1.2"/>
+    </g>
+    <!-- Present 4 (Front Small Kraft & Pine) -->
+    <g transform="translate(216, 594)">
+      <rect x="0" y="8" width="56" height="38" rx="3" fill="#8b623f" stroke="#3d2715" stroke-width="2"/>
+      <rect x="22" y="8" width="11" height="38" fill="#a61e2b"/>
+      <rect x="0" y="22" width="56" height="9" fill="#a61e2b"/>
+      <circle cx="27.5" cy="8" r="5" fill="#c92938"/>
+    </g>
+  </g>
+</svg>

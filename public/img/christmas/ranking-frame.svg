@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450" width="360" height="450">
+  <defs>
+    <filter id="frameShadow" x="-15%" y="-10%" width="130%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#050302" flood-opacity="0.72"/>
+    </filter>
+    <linearGradient id="walnutFrame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#694124"/>
+      <stop offset="50%" stop-color="#452814"/>
+      <stop offset="100%" stop-color="#281408"/>
+    </linearGradient>
+    <linearGradient id="brassTrim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5d57e"/>
+      <stop offset="50%" stop-color="#c49136"/>
+      <stop offset="100%" stop-color="#7c5514"/>
+    </linearGradient>
+    <linearGradient id="innerSlate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#17241c"/>
+      <stop offset="100%" stop-color="#0f1712"/>
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#frameShadow)">
+    <!-- Outer Carved Walnut Frame -->
+    <rect x="14" y="18" width="332" height="414" rx="10" fill="url(#walnutFrame)" stroke="#1a0d05" stroke-width="3"/>
+    <!-- Inner Brass Fillet -->
+    <rect x="34" y="38" width="292" height="374" rx="6" fill="none" stroke="url(#brassTrim)" stroke-width="5"/>
+    <!-- Dark Evergreen/Chalkboard Backing -->
+    <rect x="39" y="43" width="282" height="364" rx="4" fill="url(#innerSlate)" stroke="#090f0b" stroke-width="2"/>
+
+    <!-- Subtle Corner Brass Filigree -->
+    <g fill="url(#brassTrim)">
+      <circle cx="26" cy="30" r="4"/><circle cx="334" cy="30" r="4"/>
+      <circle cx="26" cy="420" r="4"/><circle cx="334" cy="420" r="4"/>
+    </g>
+
+    <!-- Festive Pine & Holly Sprig at Top Center -->
+    <g transform="translate(180, 22)">
+      <ellipse cx="-26" cy="4" rx="22" ry="7" transform="rotate(-16 -26 4)" fill="#1d4d2c" stroke="#0d2614" stroke-width="1.2"/>
+      <ellipse cx="26" cy="4" rx="22" ry="7" transform="rotate(16 26 4)" fill="#1d4d2c" stroke="#0d2614" stroke-width="1.2"/>
+      <ellipse cx="-14" cy="8" rx="16" ry="6" transform="rotate(10 -14 8)" fill="#2a6b3e"/>
+      <ellipse cx="14" cy="8" rx="16" ry="6" transform="rotate(-10 14 8)" fill="#2a6b3e"/>
+      <circle cx="-5" cy="5" r="4.5" fill="#c92232"/>
+      <circle cx="5" cy="6" r="4.5" fill="#e03040"/>
+      <circle cx="0" cy="-1" r="4" fill="#9c1420"/>
+    </g>
+  </g>
+</svg>

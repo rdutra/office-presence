@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 310" width="220" height="310">
+  <defs>
+    <filter id="velvetNap" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.42" numOctaves="3" seed="11" result="noise"/>
+      <feColorMatrix type="matrix" values="0.25 0 0 0 0  0.04 0 0 0 0  0.05 0 0 0 0  0 0 0 0.22 0" in="noise" result="grain"/>
+      <feBlend mode="multiply" in="SourceGraphic" in2="grain" result="textured"/>
+      <feComposite in="textured" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <filter id="furFluff" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="4" seed="4" result="turbulence"/>
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="4.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="softShadow" x="-15%" y="-10%" width="130%" height="125%">
+      <feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#050202" flood-opacity="0.52"/>
+    </filter>
+    <linearGradient id="crimsonBody" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#c62635"/>
+      <stop offset="35%" stop-color="#9e1724"/>
+      <stop offset="78%" stop-color="#750d17"/>
+      <stop offset="100%" stop-color="#4d060d"/>
+    </linearGradient>
+    <linearGradient id="crimsonHeel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d49f47"/>
+      <stop offset="60%" stop-color="#a87624"/>
+      <stop offset="100%" stop-color="#6e4b12"/>
+    </linearGradient>
+    <linearGradient id="furCuff" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#efe8dc"/>
+      <stop offset="100%" stop-color="#cbc0af"/>
+    </linearGradient>
+    <linearGradient id="brassLoop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7da88"/>
+      <stop offset="50%" stop-color="#c89538"/>
+      <stop offset="100%" stop-color="#7c5415"/>
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#softShadow)">
+    <!-- Brass Hanging Loop -->
+    <path d="M144 36 C144 13, 168 13, 168 36" fill="none" stroke="url(#brassLoop)" stroke-width="5.5" stroke-linecap="round"/>
+
+    <!-- Stocking Body -->
+    <g filter="url(#velvetNap)">
+      <path d="M58 76 L160 76 L158 182 C158 212, 162 232, 148 256 C132 283, 88 296, 52 292 C23 288, 12 268, 16 245 C20 222, 42 210, 56 196 C62 188, 60 165, 58 76 Z" fill="url(#crimsonBody)" stroke="#3e060b" stroke-width="2"/>
+      <!-- Soft fold highlight along shin -->
+      <path d="M74 96 C72 142, 74 176, 62 204" fill="none" stroke="#e45a65" stroke-opacity="0.28" stroke-width="10" stroke-linecap="round"/>
+      <!-- Gold piped trim below cuff -->
+      <path d="M58 88 Q109 94 160 88" fill="none" stroke="#dfaf52" stroke-width="3.5"/>
+    </g>
+
+    <!-- Gold Brocade Heel & Toe Patches -->
+    <path d="M149 182 C164 198, 166 226, 150 245 C135 234, 130 208, 149 182 Z" fill="url(#crimsonHeel)" opacity="0.92" stroke="#5e3d0d" stroke-width="1.5"/>
+    <path d="M49 214 C23 224, 11 246, 17 268 C23 286, 42 292, 62 291 C48 268, 45 240, 49 214 Z" fill="url(#crimsonHeel)" opacity="0.92" stroke="#5e3d0d" stroke-width="1.5"/>
+    <!-- Decorative stitch lines -->
+    <path d="M54 220 C48 242, 50 266, 61 286" fill="none" stroke="#f7df9c" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.75"/>
+
+    <!-- Plush Faux-Fur Cuff -->
+    <g filter="url(#furFluff)">
+      <path d="M48 34 Q109 28 170 34 C174 52, 173 72, 167 84 Q109 92 51 84 C45 72, 44 52, 48 34 Z" fill="url(#furCuff)" stroke="#b3a692" stroke-width="1.8"/>
+    </g>
+    <!-- Cuff inner depth shadow -->
+    <path d="M56 36 Q109 42 162 36" fill="none" stroke="#8c7d68" stroke-width="2.5" opacity="0.45"/>
+  </g>
+</svg>
