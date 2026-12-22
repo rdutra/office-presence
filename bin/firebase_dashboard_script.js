@@ -81,6 +81,11 @@ function updateDashboard(data) {
     return;
   }
 
+  if (window.arbolitoDashboard && typeof window.arbolitoDashboard.updateDashboard === 'function') {
+    window.arbolitoDashboard.updateDashboard(data);
+    return;
+  }
+
   // Update time and date
   const nowUtc = data.now || data.last_updated;
   const timeEl = document.querySelector('.current-time');

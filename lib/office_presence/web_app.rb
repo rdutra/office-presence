@@ -26,7 +26,8 @@ module OfficePresence
       stickers: :dashboard_stickers,
       nostalgia: :dashboard_nostalgia,
       spring: :dashboard_spring,
-      halloween: :dashboard_halloween
+      halloween: :dashboard_halloween,
+      arbolito: :dashboard_arbolito
     }.freeze
 
     # Configuration
