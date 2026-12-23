@@ -288,6 +288,22 @@ function normalize(raw){
     mapped_present: present, present_count: present.length,
     mapped_absent: onePerPerson(raw.mapped_absent).filter(p => !here.has(keyOf(p))), top_attendees: listOf(raw.top_attendees) };
 }
+function renderRecapMenu(data){
+  const nav = $('#recapOptions');
+  if (!nav) return;
+  const people = new Map();
+  [...(data.mapped_present || []), ...(data.mapped_absent || [])].forEach(person => {
+    if (person.user_id) people.set(person.user_id, person.person || 'Office recap');
+  });
+  nav.replaceChildren();
+  [...people.entries()].sort((a, b) => a[1].localeCompare(b[1])).forEach(([userId, name]) => {
+    const link = document.createElement('a');
+    link.href = `/recap/2026/${encodeURIComponent(userId)}`;
+    link.textContent = name;
+    nav.append(link);
+  });
+  nav.hidden = people.size === 0;
+}
 
 /* ================= calendar ================= */
 function parseNow(s){ const m = String(s || '').match(/(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/); return m ? { y: +m[1], mo: +m[2], d: +m[3], hh: m[4] || '00', mm: m[5] || '00' } : null; }
@@ -718,6 +734,7 @@ function effectiveNow(data){
 const skyAt = m => m >= 360 && m < 1155 ? 'day' : (m >= 1155 && m < 1245) || (m >= 300 && m < 360) ? 'dusk' : 'night';
 const TITLES = { noche: ['Hoy es', 'Nochebuena'], after: ['Después', 'del brindis'], reyes: ['Llegaron', 'los Reyes'] };
 function render(data, opts = {}){
+  renderRecapMenu(data);
   const n = effectiveNow(data), dt = mk(n.y, n.mo, n.d), cal = CAL = calendar(dt), pc = data.present_count || 0, tiles = data.tiles || {};
   const reset = opts.reset || !PREV || PREV.date !== +dt;
   // clock + date

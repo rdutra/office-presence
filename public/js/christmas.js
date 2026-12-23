@@ -67,6 +67,12 @@ function formatDisplayName(person) {
     return person.medal ? `${name} ${person.medal}` : name;
 }
 
+function recapLink(person) {
+    return person.user_id
+        ? `<a class="recap-link" href="/recap/2026/${encodeURIComponent(person.user_id)}">✨ Your 2026 recap</a>`
+        : "";
+}
+
 function updateDashboard(data) {
     // Update time
     const timeElement = document.querySelector(".current-time");
@@ -152,6 +158,7 @@ function updateDashboard(data) {
           <div class="person-info">
             <div class="person-name">${formatDisplayName(person)}</div>
             <div class="person-device">${person.device || "Device"}</div>
+            ${recapLink(person)}
           </div>
         </div>
       `
@@ -212,6 +219,7 @@ function updateDashboard(data) {
                     (person) => `
         <div class="recent-item">
           <div class="recent-name">${formatDisplayName(person)}</div>
+          ${recapLink(person)}
         </div>
       `
                 )

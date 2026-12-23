@@ -37,6 +37,12 @@ body.tv #wallBlock{display:contents}
 #subtitle{margin-top:18px;font-size:22px;white-space:nowrap;line-height:1.3;font-weight:500;color:var(--cream-dim)}
 #subtitle b{color:var(--cream);font-weight:700}
 #subtitle span{white-space:nowrap}
+#recapMenu{position:relative;z-index:20;display:inline-block;margin-top:12px;color:var(--ink)}
+#recapMenu summary{cursor:pointer;list-style:none;border:1px solid #78562b;border-radius:999px;background:var(--cream);padding:8px 13px;font:700 14px var(--sans);box-shadow:0 2px 0 #0003}
+#recapMenu summary::-webkit-details-marker{display:none}
+#recapOptions{position:absolute;top:calc(100% + 6px);left:0;min-width:200px;max-height:260px;overflow:auto;padding:6px;border:1px solid #78562b;border-radius:12px;background:var(--cream);box-shadow:0 8px 24px #0004}
+#recapOptions a{display:block;padding:8px 10px;border-radius:7px;color:var(--ink);font:600 14px var(--sans);text-decoration:none}
+#recapOptions a:hover,#recapOptions a:focus{background:#ead7ad;outline:none}
 
 #fan{position:absolute;left:1026px;top:296px;width:124px;height:155px;z-index:2}
 #fan > svg{width:124px;height:155px}
@@ -213,6 +219,8 @@ body.phone #garland svg{width:770px;height:40px}
 body.phone #head{position:relative;left:auto;top:auto;width:auto;text-align:right;padding-left:150px;z-index:2}
 body.phone #title{font-size:38px;letter-spacing:-.5px;text-shadow:0 2px 0 var(--shade)}
 body.phone #subtitle{font-size:14.5px;margin-top:8px;white-space:normal}
+body.phone #recapMenu{margin-top:8px}
+body.phone #recapMenu summary{font-size:12px;padding:7px 10px}
 body.phone #zoneA{position:relative;right:auto;top:auto;width:auto;margin-top:44px;text-align:left;display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:center}
 body.phone #clock{font-size:54px;letter-spacing:-1px;grid-row:1/3}
 body.phone #date{font-size:14px;margin:0;align-self:end;white-space:nowrap}

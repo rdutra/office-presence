@@ -151,6 +151,17 @@ module OfficePresence
       }
     end
 
+    get "/recap/:year/:user_id" do
+      year = Integer(params[:year], 10) rescue nil
+      halt 404, "Recap not found" unless year == 2026
+
+      person = db[:people].where(user_id: params[:user_id], visible: true).first
+      halt 404, "Recap not found" unless person
+
+      recap = Models::Attendance.new(db).yearly_recap_by_user_id(user_id: params[:user_id], year: year)
+      erb :yearly_recap, locals: { person_name: person[:person], recap: recap }
+    end
+
     get "/admin" do
       admin_protected!
 

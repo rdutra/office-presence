@@ -84,6 +84,7 @@
                   <div class="person-info">
                     <div class="person-name"><%= person[:person] %> <%= person[:medal] %></div>
                     <div class="person-device"><%= person[:device] || 'Device' %></div>
+                    <% if person[:user_id] %><a class="recap-link" href="/recap/2026/<%= Rack::Utils.escape_path(person[:user_id].to_s) %>">✨ Your 2026 recap</a><% end %>
                   </div>
                 </div>
               <% end %>
@@ -129,6 +130,7 @@
                 <% mapped_absent.take(8).each do |person| %>
                   <div class="recent-item">
                     <div class="recent-name"><%= [person[:person], person[:medal]].compact.join(" ") %></div>
+                    <% if person[:user_id] %><a class="recap-link" href="/recap/2026/<%= Rack::Utils.escape_path(person[:user_id].to_s) %>">✨ Your 2026 recap</a><% end %>
                   </div>
                 <% end %>
               </div>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= person_name %> — Tarmac Office 2026 Recap</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #101126; color: #fff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 32px 18px; background: radial-gradient(ellipse at 15% 0%, #5b3cc4 0, transparent 42%), radial-gradient(ellipse at 100% 75%, #087f8c 0, transparent 40%), #101126; }
+    main { width: min(900px, 100%); margin: 0 auto; }
+    header { min-height: 330px; padding: clamp(26px, 7vw, 68px); border: 1px solid #ffffff28; border-radius: 28px; background: #ffffff12; display: flex; flex-direction: column; justify-content: end; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; width: fit-content; padding: 8px 12px 8px 8px; border: 1px solid #ffffff30; border-radius: 999px; background: #ffffff12; font-size: .78rem; font-weight: 800; letter-spacing: .13em; }
+    .brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #f4b942; color: #15162c; font-size: .9rem; letter-spacing: 0; }
+    .eyebrow { margin-top: 32px; text-transform: uppercase; letter-spacing: .18em; font-size: .8rem; font-weight: 750; opacity: .76; }
+    h1 { font-size: clamp(3.5rem, 12vw, 7.5rem); line-height: .88; letter-spacing: -.07em; margin: 24px 0 16px; }
+    .sub { font-size: clamp(1.1rem, 3vw, 1.5rem); opacity: .86; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
+    .card { border: 1px solid #ffffff22; background: #ffffff12; border-radius: 20px; padding: 24px; min-height: 140px; }
+    .value { font-size: clamp(2rem, 7vw, 4rem); font-weight: 800; letter-spacing: -.05em; margin-top: 16px; }
+    .label { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; opacity: .68; font-weight: 700; }
+    .note { opacity: .68; line-height: 1.5; font-size: .9rem; margin: 22px 4px; }
+    .actions { display: flex; gap: 10px; margin-top: 18px; }
+    button { border: 0; border-radius: 999px; padding: 12px 18px; color: #111126; background: #fff; font: inherit; font-weight: 750; cursor: pointer; }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; gap: 10px; } .card { min-height: 120px; } header { min-height: 270px; } }
+    @media print { :root { background: #fff; color: #111; } body { background: #fff; padding: 0; } header, .card { color: #111; background: #f2f1fb; border-color: #ddd; } .actions { display: none; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><span class="brand-mark">T</span><span>TARMAC <span style="opacity:.65">/</span> OFFICE PRESENCE</span></div>
+    <div class="eyebrow">Your 2026 office recap</div>
+    <h1><%= person_name %></h1>
+    <div class="sub">Your year at Tarmac, made of the days we showed up.</div>
+    <div class="actions"><button type="button" onclick="shareRecap()">Share recap</button><button type="button" onclick="window.print()">Save as PDF</button></div>
+  </header>
+  <% if recap[:days_attended].zero? %>
+    <div class="card" style="margin-top:16px"><div class="value">No office days recorded yet</div><p>There isn’t attendance data for 2026 on this profile.</p></div>
+  <% else %>
+    <section class="grid" aria-label="Your 2026 stats">
+      <article class="card"><div class="label">Office days</div><div class="value"><%= recap[:days_attended] %></div></article>
+      <article class="card"><div class="label">Hours together</div><div class="value"><%= recap[:total_hours] %></div></article>
+      <article class="card"><div class="label">Your longest streak</div><div class="value"><%= recap[:longest_streak] %> days</div></article>
+      <article class="card"><div class="label">Most frequent weekday</div><div class="value"><%= recap[:favorite_weekday] || "—" %></div></article>
+      <article class="card"><div class="label">Your busiest month</div><div class="value"><%= recap[:busiest_month] || "—" %></div></article>
+      <article class="card"><div class="label">Earliest arrival</div><div class="value"><%= recap[:earliest_arrival] || "—" %></div></article>
+      <% if recap[:rank] %><article class="card"><div class="label">Attendance rank</div><div class="value">#<%= recap[:rank] %><small style="font-size:1rem;letter-spacing:0"> / <%= recap[:total_ranked_people] %></small></div></article><% end %>
+      <article class="card"><div class="label">Your year started</div><div class="value" style="font-size:clamp(1.5rem,5vw,2.6rem)"><%= Date.parse(recap[:first_office_day]).strftime("%b %-d") %></div></article>
+    </section>
+    <p class="note">Hours estimate the time between your first and last recorded presence each day. Arrival time is shown in the server’s local timezone.</p>
+  <% end %>
+</main>
+<footer style="width:min(900px,100%);margin:22px auto 0;text-align:center;opacity:.62;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase">Tarmac · Office Presence · 2026</footer>
+<script>
+  async function shareRecap() {
+    const payload = { title: document.title, text: "My 2026 office recap", url: window.location.href };
+    if (navigator.share) await navigator.share(payload);
+    else if (navigator.clipboard) { await navigator.clipboard.writeText(window.location.href); alert("Recap link copied"); }
+  }
+</script>
+</body>
+</html>

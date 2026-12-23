@@ -270,7 +270,61 @@ module OfficePresence
         }
       end
 
+      def yearly_recap_by_user_id(user_id:, year:)
+        start_date = Date.new(Integer(year), 1, 1)
+        end_date = Date.new(Integer(year), 12, 31)
+        rows = db[:attendance]
+          .where(user_id: user_id)
+          .where { Sequel[:date] >= start_date.to_s }
+          .where { Sequel[:date] <= end_date.to_s }
+          .select(
+            :date,
+            Sequel.function(:min, :first_seen_utc).as(:first_seen_utc),
+            Sequel.function(:max, :last_seen_utc).as(:last_seen_utc)
+          )
+          .group(:date)
+          .order(:date)
+          .all
+
+        day_hours = rows.map do |row|
+          first_seen = Time.parse(row[:first_seen_utc]).getlocal
+          last_seen = Time.parse(row[:last_seen_utc])
+          { date: Date.parse(row[:date]), first_seen: first_seen, hours: [(last_seen - first_seen) / 3600.0, 0].max }
+        end
+        dates = day_hours.map { |day| day[:date] }
+        streak = longest_streak(dates)
+        weekday_counts = dates.group_by { |date| date.strftime("%A") }.transform_values(&:length)
+        month_counts = dates.group_by { |date| date.strftime("%B") }.transform_values(&:length)
+        yearly_stats = stats_summary(start_date: start_date, end_date: end_date).sort_by { |stat| [-stat[:days_attended], stat[:person].to_s] }
+        rank = yearly_stats.index { |stat| stat[:user_id] == user_id }
+
+        {
+          year: Integer(year),
+          days_attended: day_hours.length,
+          total_hours: day_hours.sum { |day| day[:hours] }.round(1),
+          earliest_arrival: day_hours.map { |day| day[:first_seen].strftime("%H:%M") }.min,
+          favorite_weekday: weekday_counts.max_by { |weekday, count| [count, weekday] }&.first,
+          busiest_month: month_counts.max_by { |month, count| [count, month] }&.first,
+          longest_streak: streak,
+          first_office_day: dates.first&.to_s,
+          last_office_day: dates.last&.to_s,
+          rank: rank ? rank + 1 : nil,
+          total_ranked_people: yearly_stats.length
+        }
+      end
+
       private
+
+      def longest_streak(dates)
+        best = current = 0
+        previous = nil
+        dates.each do |date|
+          current = previous && date == previous + 1 ? current + 1 : 1
+          best = [best, current].max
+          previous = date
+        end
+        best
+      end
 
       def to_date(value)
         return value if value.is_a?(Date)

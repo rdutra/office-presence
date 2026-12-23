@@ -161,6 +161,21 @@ header h1 {
   background: linear-gradient(135deg, #27ae60, #2ecc71);
 }
 
+.recap-link {
+  display: inline-block;
+  margin-top: 5px;
+  color: var(--xmas-gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.recap-link:hover,
+.recap-link:focus {
+  color: #fff;
+  text-decoration: underline;
+}
+
 /* Last Week Winner Badge */
 .last-week-winner {
   background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(196, 30, 58, 0.2));

@@ -6,6 +6,17 @@
 
 set -e
 
+# Prefer the project Ruby over Apple's system Ruby when installed via Homebrew.
+if [[ -x "/opt/homebrew/opt/ruby@3.3/bin/ruby" ]]; then
+    PATH="/opt/homebrew/opt/ruby@3.3/bin:$HOME/.gem/ruby/3.3.0/bin:$PATH"
+    export PATH
+fi
+
+# Keep the terminal open when this script is launched from a file manager.
+if [[ -t 0 ]]; then
+    trap 'printf "\nPress Enter to close this window..."; IFS= read -r _' EXIT
+fi
+
 # Parse template parameter
 TEMPLATE="modern"
 FIREBASE_ARGS=()
@@ -64,8 +75,16 @@ case $TEMPLATE in
         ;;
 esac
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+if [[ -f "$SCRIPT_DIR/firebase.json" ]]; then
+    PROJECT_DIR="$SCRIPT_DIR"
+elif [[ -f "$SCRIPT_DIR/../firebase.json" ]]; then
+    PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd -P)"
+else
+    echo "❌ Error: Could not find firebase.json next to this script or in its parent directory."
+    echo "Run the deploy script from this repository's bin/ directory."
+    exit 1
+fi
 PUBLIC_DIR="$PROJECT_DIR/firebase_public"
 
 # Determine Firebase command
@@ -90,7 +109,12 @@ echo ""
 
 # Sync assets (CSS/JS) to firebase_public
 echo "✓ Syncing assets to firebase_public..."
-"$SCRIPT_DIR/sync_assets_to_firebase.sh"
+ASSET_SYNC_SCRIPT="$PROJECT_DIR/bin/sync_assets_to_firebase.sh"
+if [[ ! -x "$ASSET_SYNC_SCRIPT" ]]; then
+    echo "❌ Error: Asset sync script not found or not executable: $ASSET_SYNC_SCRIPT"
+    exit 1
+fi
+"$ASSET_SYNC_SCRIPT"
 
 if [ $? -ne 0 ]; then
     echo "❌ Error: Failed to sync assets"
@@ -101,9 +125,14 @@ echo ""
 
 # Check if .env.firebase exists
 if [ ! -f ".env.firebase" ]; then
-    echo "❌ Error: .env.firebase not found!"
+    if [ -f ".env.firebase.example" ]; then
+        cp .env.firebase.example .env.firebase
+        echo "Created .env.firebase from .env.firebase.example."
+    fi
+    echo "❌ Error: Firebase configuration needs to be completed in .env.firebase."
     echo ""
-    echo "Please create .env.firebase with your Firebase configuration."
+    echo "Fill in FIREBASE_API_KEY, FIREBASE_MESSAGING_SENDER_ID, and FIREBASE_APP_ID"
+    echo "from Firebase Console > Project settings > General, then run this script again."
     exit 1
 fi
 
